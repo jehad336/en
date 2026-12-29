@@ -25,3 +25,6 @@ const ORDER=[0,1,2,3,4,5,6,7,16,17,18,19,8,9,10,11,12,13,14,15];
 const QUIZ_SIZE=5,FINAL_SIZE=6,CARD_QUESTION=100;
 // Pictures too ambiguous for "what is this?" questions.
 const UNCLEAR=['Ink','Igloo'];
+// Everything the audio buttons can say, as [text, file name] pairs; recorded by tools/make-audio.py.
+const clipName=text=>text.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const spoken=()=>[...new Set(L.flatMap(l=>l.cards.flatMap(c=>l.letters?[c[0].charAt(0),c[1]]:[c[1]])))].map(t=>[t,clipName(t)]);

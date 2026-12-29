@@ -24,11 +24,16 @@ Open http://localhost:4173. The preview uses an in-memory SQLite database; anony
 - `tests/` — local preview and smoke tests
 - `build.mjs` — builds the deployable Worker
 
+## Audio
+
+`web/audio/` holds one MP3 per spoken word, generated with the SVOX Pico British English voice. To use a teacher's voice, replace a file and keep its name.
+
 ## Adding a lesson
 
 1. Append it to the end of `L` in `web/curriculum.js` (its position is its saved ID; never reorder), and place that ID in `ORDER`.
 2. Add its answer key and card count to `worker/api.mjs`.
-3. Run `npm test`: it fails if the interface and the backend disagree.
+3. Run `python3 tools/make-audio.py` to record the new words (see the file for what it needs).
+4. Run `npm test`: it fails if a recording is missing or the interface and the backend disagree.
 
 Quizzes mix written questions with ones generated from the cards. `g:'meaning'` limits generation to translation questions; `g:'none'` turns it off.
 
