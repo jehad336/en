@@ -1,8 +1,24 @@
 const json=(v,status=200)=>new Response(JSON.stringify(v),{status,headers:{'content-type':'application/json;charset=utf-8','cache-control':'no-store'}});
 const bad=(message,status=400)=>json({error:message},status);
 const uuid=()=>crypto.randomUUID();
-const validLesson=i=>Number.isInteger(i)&&i>=0&&i<16;
-const answerKeys=Array.from({length:16},(_,i)=>i===12?[1,0,2]:i===15?[1,0,2,0,1,0]:i===0?[0,1,2]:[1,0,2]);
+// Mirrors web/curriculum.js; npm test fails if the two drift apart.
+const usual=[1,0,2],answerKeys=[[0,1,2],...Array(11).fill(usual),usual,usual,usual,[1,0,2,0,1,0,1,2,0,1,2,0],usual,usual,usual,usual];
+const cardCounts=[6,7,7,6,5,4,4,4,5,5,5,5,5,5,4,0,7,7,10,7];
+const CARD_QUESTION=100,quizSize=i=>cardCounts[i]?5:6;
+const validLesson=i=>Number.isInteger(i)&&i>=0&&i<answerKeys.length;
+// An answer is [question, choice]. Questions from 100 up ask about card n-100, and the right choice is that card.
+function grade(i,answers){
+ if(!Array.isArray(answers)||answers.length!==quizSize(i))return null;
+ const seen=new Set();let correct=0;
+ for(const a of answers){
+  if(!Array.isArray(a)||a.length!==2||!a.every(x=>Number.isInteger(x)&&x>=0)||seen.has(a[0]))return null;
+  const [q,choice]=a,card=q-CARD_QUESTION;seen.add(q);
+  if(q<answerKeys[i].length){if(choice>2)return null;if(choice===answerKeys[i][q])correct++}
+  else if(card>=0&&card<cardCounts[i]){if(choice>=cardCounts[i])return null;if(choice===card)correct++}
+  else return null;
+ }
+ return correct;
+}
 const rows=async(q,...args)=>(await q.bind(...args).all()).results;
 const one=async(q,...args)=>q.bind(...args).first();
 async function identity(request,db){
@@ -54,9 +70,10 @@ async function api(request,env){
  }
  if(path==='/api/score'&&request.method==='POST'){
   if(a.role!=='student')return bad('غير مصرح',403);
-  const b=await request.json(),i=b.lesson;if(!validLesson(i)||!Array.isArray(b.answers)||b.answers.length!==answerKeys[i].length||b.answers.some(x=>!Number.isInteger(x)||x<0||x>2))return bad('إجابة غير صالحة');
-  const correct=b.answers.filter((x,j)=>x===answerKeys[i][j]).length,total=answerKeys[i].length,stars=Math.round(correct/total*3);
-  await db.prepare('INSERT INTO progress(student_id,lesson,stars,correct,total) VALUES(?,?,?,?,?) ON CONFLICT(student_id,lesson) DO UPDATE SET stars=excluded.stars,correct=excluded.correct,total=excluded.total,updated_at=CURRENT_TIMESTAMP WHERE excluded.correct>=progress.correct').bind(a.id,i,stars,correct,total).run();
+  const b=await request.json(),i=b.lesson;if(!validLesson(i))return bad('إجابة غير صالحة');
+  const correct=grade(i,b.answers);if(correct===null)return bad('إجابة غير صالحة');
+  const total=quizSize(i),stars=Math.round(correct/total*3);
+  await db.prepare('INSERT INTO progress(student_id,lesson,stars,correct,total) VALUES(?,?,?,?,?) ON CONFLICT(student_id,lesson) DO UPDATE SET stars=excluded.stars,correct=excluded.correct,total=excluded.total,updated_at=CURRENT_TIMESTAMP WHERE excluded.correct*progress.total>=progress.correct*excluded.total').bind(a.id,i,stars,correct,total).run();
   return json({stars,correct,total});
  }
  if(path==='/api/dashboard'&&request.method==='GET'){
