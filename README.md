@@ -1,6 +1,6 @@
 # Alphino V2 | ألفينو
 
-منصة تفاعلية لتأسيس اللغة الإنجليزية للأطفال، بأربعة عوالم و16 درسًا وألعاب تعليمية ونطق الكلمات وتتبع الحروف.
+منصة تفاعلية لتأسيس اللغة الإنجليزية للأطفال، بأربعة عوالم و20 درسًا وألعاب تعليمية ونطق الكلمات وتتبع الحروف.
 
 **Live demo:** https://alphino-v2.ph-jehad14.chatgpt.site
 
@@ -23,6 +23,14 @@ Open http://localhost:4173. The preview uses an in-memory SQLite database; anony
 - `drizzle/` — database schema and migrations
 - `tests/` — local preview and smoke tests
 - `build.mjs` — builds the deployable Worker
+
+## Adding a lesson
+
+1. Append it to the end of `L` in `web/curriculum.js` (its position is its saved ID; never reorder), and place that ID in `ORDER`.
+2. Add its answer key and card count to `worker/api.mjs`.
+3. Run `npm test`: it fails if the interface and the backend disagree.
+
+Quizzes mix written questions with ones generated from the cards. `g:'meaning'` limits generation to translation questions; `g:'none'` turns it off.
 
 ## Deployment
 
