@@ -1,1 +1,21 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7f5ff"><meta name="description" content="ألفينو، رحلة ممتعة لتأسيس اللغة الإنجليزية للأطفال"><title>Alphino | ألفينو</title><link rel="stylesheet" href="extra.css"></head><body><div class="shell"><aside class="sidebar"><button class="brand" onclick="go('home')" aria-label="ألفينو، الرئيسية"><span class="brand-icon">a<span>.</span></span><span><strong lang="en" dir="ltr">alphino<span>.</span></strong><small>ألفينو</small></span></button><div class="navlist" id="desktop-nav"></div><div class="side-bottom"><div class="side-fox"><img class="mascot" src="mascot.webp" alt="" onerror="this.remove()"><div><strong>ألفينو صديقك!</strong><small>لنتعلم معًا كل يوم</small></div></div><button class="quiet" onclick="toggleSound()" id="audio-setting" aria-pressed="false">🔊 صوت الدروس</button></div></aside><div class="main"><header class="top"><button class="brand mobile-brand" onclick="go('home')"><span class="brand-icon">a<span>.</span></span><span><strong lang="en" dir="ltr">alphino<span>.</span></strong><small>ألفينو</small></span></button><div class="top-title"><span>رحلة التعلم</span><span class="crumb" id="crumb">المستوى الأول</span></div><div class="top-actions"><div class="star-pill" aria-label="النجوم المكتسبة">⭐ <b id="star-count" dir="ltr">0</b></div><button class="avatar" onclick="go('progress')" aria-label="تقدمي">🦊</button></div></header><main id="app" tabindex="-1"></main><footer class="foot"><span dir="ltr">Little Steps. Big Words.</span><span id="storage-label">التقدم محفوظ على هذا الجهاز</span></footer></div></div><nav class="bottom-nav" id="mobile-nav" aria-label="القائمة الرئيسية"></nav><div id="toast" role="status" aria-live="polite"></div><script src="curriculum.js"></script><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#35bfc9">
+<meta name="description" content="ألفينو، رحلة ممتعة لتأسيس اللغة الإنجليزية للأطفال">
+<title>Alphino | ألفينو</title>
+<link rel="preload" href="fonts/baloo-bhaijaan-2-arabic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="extra.css">
+</head>
+<body>
+<header class="top" id="top"></header>
+<main id="app" tabindex="-1"></main>
+<nav class="dock" id="dock" aria-label="القائمة الرئيسية"></nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="curriculum.js"></script>
+<script src="fox.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
