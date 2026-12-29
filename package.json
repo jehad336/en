@@ -1,0 +1,1 @@
+{"name":"alphino-v2","private":true,"type":"module","scripts":{"dev":"node build.mjs && node tests/preview.mjs","test":"node tests/smoke.mjs","build":"node build.mjs"}}
