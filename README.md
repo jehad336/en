@@ -28,16 +28,23 @@ Open http://localhost:4173. The preview uses an in-memory SQLite database; anony
 
 `web/audio/` holds one MP3 per spoken word, generated with the SVOX Pico British English voice. To use a teacher's voice, replace a file and keep its name.
 
+## The course
+
+The site accompanies a four-week classroom course: each world is one week, and lessons marked `bonus` are extra. Course details, fees and the WhatsApp number are in `COURSE` in `web/curriculum.js` and appear on the page `#course`, which can be shared directly.
+
+`web/strokes.js` (from `tools/make-strokes.mjs`) holds the writing order of every letter, used by both the tracing screen and the workbooks.
+
 ## Fonts
 
-Baloo Bhaijaan 2 and Andika, both under the SIL Open Font License 1.1.
+Baloo Bhaijaan 2, Andika and Noto Emoji (workbook drawings), all under the SIL Open Font License 1.1.
 
 ## Adding a lesson
 
 1. Append it to the end of `L` in `web/curriculum.js` (its position is its saved ID; never reorder), and place that ID in `ORDER`. Add its sticker to `STICKERS` in `web/app.js`.
 2. Add its answer key and card count to `worker/api.mjs`.
 3. Run `python3 tools/make-audio.py` to record the new words (see the file for what it needs).
-4. Run `npm test`: it fails if a recording is missing or the interface and the backend disagree.
+4. Run `node tools/make-workbook.mjs` to reprint the weekly workbooks (needs Playwright).
+5. Run `npm test`: it fails if a recording is missing or the interface and the backend disagree.
 
 Quizzes mix written questions with ones generated from the cards. `g:'meaning'` limits generation to translation questions; `g:'none'` turns it off.
 

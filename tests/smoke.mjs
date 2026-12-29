@@ -6,6 +6,8 @@ assert.deepEqual([...order].sort((a,b)=>a-b),lessons.map((_,i)=>i),'ORDER must l
 for(const l of lessons){for(const q of l.q)assert.equal(new Set(q[2]).size,3,'duplicate choices: '+q[0]);for(const k of [1,2])assert.equal(new Set(l.cards.map(c=>c[k])).size,l.cards.length,'ambiguous cards: '+l.en)}
 const clips=JSON.parse(vm.runInContext('JSON.stringify(spoken())',ctx));assert.equal(new Set(clips.map(c=>c[1])).size,clips.length,'two texts share a clip name');for(const [text,name] of clips)assert.ok(statSync('web/audio/'+name+'.mp3',{throwIfNoEntry:false})?.size>1000,'no recording for: '+text+' (run tools/make-audio.py)');
 const stickers=Function('return '+readFileSync('web/app.js','utf8').match(/const STICKERS=(\[.*\]);/)[1])();assert.equal(stickers.length,lessons.length,'one sticker per lesson');for(const [,text] of stickers)assert.ok(clips.some(c=>c[0]===text),'sticker says something unrecorded: '+text);
+const strokes=vm.runInContext(readFileSync('web/strokes.js','utf8')+';JSON.stringify(Object.keys(STROKES))',ctx);assert.equal(JSON.parse(strokes).length,52,'strokes for every letter');
+for(const n of [1,2,3,4])assert.ok(statSync('web/workbook/week-'+n+'.pdf',{throwIfNoEntry:false}),'missing workbook '+n);
 const size=i=>lessons[i].g==='none'?6:5;
 const keyed=i=>lessons[i].q.map((q,j)=>[j,q[3]]);
 const carded=i=>lessons[i].g==='none'?[]:lessons[i].cards.map((_,j)=>[100+j,j]);
