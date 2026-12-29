@@ -18,7 +18,7 @@ Open http://localhost:4173. The preview uses an in-memory SQLite database; anony
 
 ## Project structure
 
-- `web/` — interface, curriculum, mascot, games and activities
+- `web/` — interface (`app.js`, `extra.css`), curriculum, animated fox and icons (`fox.js`), fonts and audio
 - `worker/` — backend API
 - `drizzle/` — database schema and migrations
 - `tests/` — local preview and smoke tests
@@ -28,9 +28,13 @@ Open http://localhost:4173. The preview uses an in-memory SQLite database; anony
 
 `web/audio/` holds one MP3 per spoken word, generated with the SVOX Pico British English voice. To use a teacher's voice, replace a file and keep its name.
 
+## Fonts
+
+Baloo Bhaijaan 2 and Andika, both under the SIL Open Font License 1.1.
+
 ## Adding a lesson
 
-1. Append it to the end of `L` in `web/curriculum.js` (its position is its saved ID; never reorder), and place that ID in `ORDER`.
+1. Append it to the end of `L` in `web/curriculum.js` (its position is its saved ID; never reorder), and place that ID in `ORDER`. Add its sticker to `STICKERS` in `web/app.js`.
 2. Add its answer key and card count to `worker/api.mjs`.
 3. Run `python3 tools/make-audio.py` to record the new words (see the file for what it needs).
 4. Run `npm test`: it fails if a recording is missing or the interface and the backend disagree.
