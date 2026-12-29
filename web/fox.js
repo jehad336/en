@@ -23,5 +23,5 @@ const icon=(name)=>'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">'+(
  next:'<path d="M19 12H5M11 6l-6 6 6 6"/>',prev:'<path d="M5 12h14M13 6l6 6-6 6"/>',
  close:'<path d="M6 6l12 12M18 6L6 18"/>',check:'<path d="M5 12.500l4.500 4.500L19 7.500"/>',
  again:'<path d="M5 12a7 7 0 107-7H8M8 5l3-3M8 5l3 3"/>',pen:'<path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z"/>',
- star:'<path d="M12 2.800l2.800 5.900 6.400.8-4.700 4.400 1.200 6.400-5.700-3.200-5.700 3.200 1.200-6.400L2.800 9.500l6.400-.8z" fill="currentColor"/>'}[name])+'</svg>';
+ print:'<path d="M7 9V4h10v5M7 17H4v-7h16v7h-3M7 14h10v6H7z"/>',chat:'<path d="M4 20l1.500-4.500a8 8 0 113.200 3.100z"/>',star:'<path d="M12 2.800l2.800 5.900 6.400.8-4.700 4.400 1.200 6.400-5.700-3.200-5.700 3.200 1.200-6.400L2.800 9.500l6.400-.8z" fill="currentColor"/>'}[name])+'</svg>';
 const stars=n=>'<span class="stars" role="img" aria-label="'+n+' من 3 نجوم">'+[1,2,3].map(k=>'<i class="'+(k<=n?'on':'')+'">'+icon('star')+'</i>').join('')+'</span>';
