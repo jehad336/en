@@ -1,4 +1,4 @@
-# Alphino V2 | ألفينو
+# TalkHop | توك هَب
 
 منصة تفاعلية لتأسيس اللغة الإنجليزية للأطفال، بأربعة عوالم و20 درسًا وألعاب تعليمية ونطق الكلمات وتتبع الحروف.
 
@@ -18,7 +18,7 @@ Open http://localhost:4173. The preview uses an in-memory SQLite database; anony
 
 ## Project structure
 
-- `web/` — interface (`app.js`, `extra.css`), curriculum, animated fox and icons (`fox.js`), fonts and audio
+- `web/` — interface (`app.js`, `extra.css`), curriculum, logo, characters and icons (`pals.js`), fonts and audio
 - `worker/` — backend API
 - `drizzle/` — database schema and migrations
 - `tests/` — local preview and smoke tests
@@ -33,6 +33,10 @@ Open http://localhost:4173. The preview uses an in-memory SQLite database; anony
 The site accompanies a four-week classroom course: each world is one week, and lessons marked `bonus` are extra. Course details, fees and the WhatsApp number are in `COURSE` in `web/curriculum.js` and appear on the page `#course`, which can be shared directly.
 
 `web/strokes.js` (from `tools/make-strokes.mjs`) holds the writing order of every letter, used by both the tracing screen and the workbooks.
+
+## Brand
+
+Name: TalkHop | توك هَب. Tagline: إنجليزيتي تبدأ هنا. Children choose who accompanies them: Hiba, Sami or Alphino the fox. `node tools/make-brand.mjs` redraws the icon and the sharing picture. Saved-progress keys keep the old `alphino-` names on purpose.
 
 ## Fonts
 
