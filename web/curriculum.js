@@ -24,6 +24,8 @@ const L=[
 const ORDER=[0,1,2,3,4,5,6,7,16,17,18,19,8,9,10,11,12,13,14,15];
 // The classroom course this site accompanies: one world per week, plus bonus lessons outside the course plan.
 const COURSE={title:'دورة تأسيس اللغة الإنجليزية',level:'الأول',length:'أربعة أسابيع',time:'4:30 عصرًا',price:'150 ريالًا',whatsapp:'966543687436',phone:'0543687436',goals:['أسماء الحروف وأصواتها','طريقة الكتابة الصحيحة للحرف، مع تمارين في المذكرة','الحروف المتحركة وحروف العلة','الحروف الساكنة','الفرق بين المفرد والجمع','أجزاء الوجه','المشاعر','قاعدة am / is / are وطريقة استخدامها','قاعدة a / an','المحادثات الأساسية']};
+// The teacher's own words, approved by her. Do not edit without asking.
+const TEACHER={title:'كلمة من الأستاذة أماني',note:['أهلًا بكم في توك هَب!','كل طفل يستطيع أن يتعلم الإنجليزية حين يبدأ بخطوة صغيرة ويجد من يشجعه. هنا نتعلم الحروف والكلمات باللعب، خطوة بخطوة.','اجعلوا التعلم عادة يومية قصيرة، وافرحوا مع أطفالكم بكل نجمة.'],sign:'أ. أماني'};
 const WEEKS=['الأسبوع الأول','الأسبوع الثاني','الأسبوع الثالث','الأسبوع الرابع'];
 const QUIZ_SIZE=5,FINAL_SIZE=6,CARD_QUESTION=100;
 // Pictures too ambiguous for "what is this?" questions.
