@@ -36,7 +36,7 @@ The site accompanies a four-week classroom course: each world is one week, and l
 
 ## Brand
 
-Name: TalkHop | توك هَب. Tagline: إنجليزيتي تبدأ هنا. Children choose who accompanies them: Hiba, Sami or Alphino the fox. `node tools/make-brand.mjs` redraws the icon and the sharing picture. Saved-progress keys keep the old `alphino-` names on purpose.
+Name: TalkHop | توك هَب. Tagline: إنجليزيتي تبدأ هنا. Children choose who accompanies them: Hiba, Aknan or Alphino the fox. `node tools/make-brand.mjs` redraws the icon and the sharing picture. Saved-progress keys keep the old `alphino-` names on purpose.
 
 ## Fonts
 

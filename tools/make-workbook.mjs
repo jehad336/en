@@ -62,7 +62,7 @@ else{const many=l.cards.length>7,wide=l.cards.some(c=>c[1].length>11),n=wide?2:m
 out.push(page(l,w,title(color?'لوّن كل شكل بلونه، ثم اكتب الكلمة':'لوّن، ثم اكتب فوق الكلمة',color?'Use the right colour':'Colour and trace')+`<div class="cards" style="--n:${n};--p:${many?44:wide?46:56}pt;--g:${wide?17:many?19:23}pt">${l.cards.map(c=>`<div class="card">${line(c[3])}<span class="ghost" lang="en">${esc(c[1])}</span><small>${c[2]}</small></div>`).join('')}</div>`+(l.g==='meaning'||color?title('صِل الجملة بمعناها','Match the meaning')+match(l.cards.map(c=>en(c[1])),l.cards.map(c=>`<span>${plain(c)}</span>`),'9mm'):l.cards.length>5?'':title('صِل الصورة باسمها','Match the picture to its name')+match(l.cards.map(c=>line(c[3])),l.cards.map(c=>en(c[1])),'13mm'))+(l.cards.length>5?'':questions(l))));
 if(l.cards.length>5)out.push(page(l,w,title('صِل الصورة باسمها','Match the picture to its name')+match((l.g==='meaning'?l.cards.map(c=>line(c[3])):l.cards.map(c=>line(c[3]))),l.cards.map(c=>en(c[1])),'13mm')+questions(l)))}
 return out}
-const pair=`<div class="pair">${pal('wave','hiba')}${pal('idle','sami')}</div>`;
+const pair=`<div class="pair">${pal('wave','hiba')}${pal('idle','aknan')}</div>`;
 const names=['جزيرة الحروف','غابة الكلمات','مدينة الجمل','رحلة المحادثة'];
 fs.mkdirSync('web/workbook',{recursive:true});const b=await chromium.launch(),p=await b.newPage();
 for(let w=0;w<4;w++){pageNo=1;const ids=ORDER.filter(i=>L[i].w===w);
